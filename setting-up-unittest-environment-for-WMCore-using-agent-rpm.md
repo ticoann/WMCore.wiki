@@ -6,9 +6,8 @@
 
 # Unittest set up for WMCore
 
-### 1. setting up the directory structure. 
-   (follows wmagent deployment directory structure but can be changed)
-   `> mkdir -p /data/admin/wmagent  # for env script`
+### 1. setting up the directory structure. (follows wmagent deployment directory structure)
+   `> mkdir -p /data/admin/wmagent`  # for env script. you can change
 
 ### 2. get deployment script
    > cd /data
