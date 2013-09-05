@@ -3,6 +3,7 @@
 * WMCore unittest requires setting up db, (mysql/oracle and couchdb) other various external library, cherrypy etc. The easiest way getting or required external sources is deploying wmagent rpm from cmsrep.
 * This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs and git client. (Some unittest require these to run the unit test - i.e. BossAirt_t package
 * Deployment of wmagent rpm is only used for setting up external sources. Actual WMCore code will be checked out from git and linked with symbolic link.
+* There is only one library need to be installed separately [nose](http://nose.readthedocs.org/en/latest/). look at section 'installing nose'
 
 # Unittest set up for WMCore
 
@@ -38,7 +39,7 @@
  
    `cd /data/wmagent_unittest/`
 
-   ``
+   `git clone git@github.com:dmwm/WMCore.git`
    
 ## Setting up environment
 
@@ -72,15 +73,73 @@
    `$ cd /data/admin/wmagent`
 
    `$ vi envunittest.sh`
+        
+        `#change this block according to your directory setting`
+        export TEST_SRC=/data/wmcore_uninttest/WMCore/src
+        export TEST_SRC_PYTHON=$TEST_SRC/python
+        export INSTALL_DIR=/data/srv/wmagent  
+        export ADMIN_DIR=/data/admin/wmagent
+        export CERT_DIR=/data/certs
 
-        export WMAGENT_SECRETS_LOCATION=/data/admin/wmagent/WMAgent.secrets
-        export X509_HOST_CERT=/data/certs/servicecert.pem
-        export X509_HOST_KEY=/data/certs/servicekey.pem
-        export X509_USER_CERT=/data/certs/servicecert.pem
-        export X509_USER_KEY=/data/certs/servicekey.pem
-        source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
 
+        export ORG_SRC_PYTHON=$INSTALL_DIR/current/apps/wmagent/lib/python2.6/site-packages/
+        export ORG_SRC_OTHER=$INSTALL_DIR/current/apps/wmagent/data
+        export DBSOCK=$INSTALL_DIR/current/install/mysql/logs/mysql.sock
 
+        export DATABASE=mysql://devrecoagent:passwd@localhost/wmcore_unittest
+        export COUCHURL=http://devrecoagent:passwd@131.225.206.104:5994
+
+        rm -rf $ORG_SRC_PYTHON/*
+
+        ln -s $TEST_SRC_PYTHON/WMCore/ $ORG_SRC_PYTHON
+        ln -s $TEST_SRC_PYTHON/WMComponent/ $ORG_SRC_PYTHON
+        ln -s $TEST_SRC_PYTHON/PSetTweaks/ $ORG_SRC_PYTHON
+        ln -s $TEST_SRC_PYTHON/WMQuality/ $ORG_SRC_PYTHON
+
+        rm -rf $ORG_SRC_OTHER/*
+
+        ln -s $TEST_SRC/couchapps/ $ORG_SRC_OTHER
+        ln -s $TEST_SRC/css/ $ORG_SRC_OTHER
+        ln -s $TEST_SRC/html/ $ORG_SRC_OTHER
+        ln -s $TEST_SRC/javascript/ $ORG_SRC_OTHER
+        ln -s $TEST_SRC/template/ $ORG_SRC_OTHER
+
+        export WMAGENT_SECRETS_LOCATION=$ADMIN_DIR/WMAgent.secrets
+        export X509_HOST_CERT=$CERT_DIR/servicecert.pem
+        export X509_HOST_KEY=$CERT_DIR/servicekey.pem
+        export X509_USER_CERT=$CERT_DIR/servicecert.pem
+        export X509_USER_KEY=$CERT_DIR/servicekey.pem
+
+        export install=$INSTALL_DIR/current/install/wmagent
+        export config=$INSTALL_DIR/current/config/wmagent
+        export manage=$config/manage
+
+        source $INSTALL_DIR/current/apps/wmagent/etc/profile.d/init.sh
+
+        export PYTHONPATH=$TEST_SRC/../test/python:$PYTHONPATH
+
+### 3. install nose (need to be done only one time)
+     
+      `$ source $ADMIN_DIR/envunittest.sh`
+     
+      `$ easy_install nose`
+
+## Run the unittest (every thing is set up now, last step for running unittest)
+   
+### 1. start server and create the db
+      
+      `$ source $ADMIN_DIR/envunittest.sh`
+
+      `$ manage start-services`
+
+### 2. create unittest mysql db (need to match with the name in envunittest.sh)
+       
+      `mysql -u devrecoagent -p[passwd] --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock --exec "create database wmcore_unittest"` 
+
+### 3. run the unittest (sample test for spec which doesn't use db)
+      
+      `$ cd $TEST_DIR/WMCore/test/python/WMSpec_t`
+      `python WMStept`  
 
 
    
