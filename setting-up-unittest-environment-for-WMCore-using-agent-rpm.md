@@ -13,8 +13,16 @@
 
    (follows wmagent deployment directory structure - change to your convenient location )
 
-   `$ mkdir -p /data/admin/wmagent`  # for env script. 
+   `$ export ADMIN_DIR=/data/admin/wmagent`
 
+   `$ export DEPLOY_DIR=/data/srv/wmagent`
+
+   `$ export TEST_DIR=/data/wmagent_unittest/`
+
+   `$ mkdir -p /data/admin/wmagent`  # for env script. 
+    
+   `mkdir -p ADMIN_DIR`
+   
 ### 2. get deployment script
 
    `$ cd /data`
@@ -27,17 +35,15 @@
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.79 /data/srv/wmagent wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.79 /data/srv/wmagent wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.79 /data/srv/wmagent wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
 
-## checkout the source code
+## checkout the source code for your test
 
-   `mkdir /data/wmagent_unittest/`
- 
-   `cd /data/wmagent_unittest/`
+   `cd $TEST_DIR`
 
    `git clone git@github.com:dmwm/WMCore.git`
    
@@ -45,7 +51,7 @@
 
 ### 1. create secrete file (set db password and port)
    
-   `$ cd /data/admin/wmagent`
+   `$ cd $ADMIN_DIR`
 
    `$ vi WMAgent.secretes`
        
@@ -70,11 +76,12 @@
 
 ### 2. set the environment variables
 
-   `$ cd /data/admin/wmagent`
+   `$ cd $ADMIN_DIR`
 
    `$ vi envunittest.sh`
         
         `#change this block according to your directory setting`
+
         export TEST_SRC=/data/wmcore_uninttest/WMCore/src
         export TEST_SRC_PYTHON=$TEST_SRC/python
         export INSTALL_DIR=/data/srv/wmagent  
@@ -139,6 +146,7 @@
 ### 3. run the unittest (sample test for spec which doesn't use db)
       
       `$ cd $TEST_DIR/WMCore/test/python/WMSpec_t`
+      
       `python WMStept`  
 
 
