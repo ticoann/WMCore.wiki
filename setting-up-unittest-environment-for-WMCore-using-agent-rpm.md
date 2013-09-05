@@ -6,7 +6,22 @@
 
 # Unittest set up for WMCore
 
-1. setting up the directory structure. (follows wmagent deployment directory structure but can be changed)
-* create
+### 1. setting up the directory structure. 
+   (follows wmagent deployment directory structure but can be changed)
+   `> mkdir -p /data/admin/wmagent  # for env script`
+
+### 2. get deployment script
+   > cd /data
+   > git clone git@github.com:dmwm/deployment.git
+   > git checkout branch/tag  (optional if need specific tag or branch)
+
+### 3. Deploy wmagent rpm (example shows 0.9.79 version)
+   > cd /data/deployment
+   > ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.79 /data/srv/wmagent_unittest wmagent@0.9.79
+   > ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.79 /data/srv/wmagent_unittest wmagent@0.9.79
+   > ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.79 /data/srv/wmagent_unittest wmagent@0.9.79
+   
+*** -t option
+
    
 
