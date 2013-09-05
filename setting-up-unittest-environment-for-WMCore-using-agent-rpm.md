@@ -19,9 +19,9 @@
 
    `$ export TEST_DIR=/data/wmagent_unittest/`
 
-   `$ mkdir -p /data/admin/wmagent`  # for env script. 
+   `$ mkdir -p $ADMIN_DIR` # for env script.  
     
-   `mkdir -p ADMIN_DIR`
+   `$ mkdir -p $TEST_DIR`
    
 ### 2. get deployment script
 
