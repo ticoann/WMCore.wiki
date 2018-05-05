@@ -39,7 +39,9 @@ The queries for the following tables are mostly defined in the [WMBS package](ht
 
  _Developers Note: This table has problems, the site_name, cms_name and ce_name are always the same. The ce_name is not used at all and several places in the WMAgent would have a problem if the cms_name differs from the site_name, this should be re-evaluated and organized._
 
-* **wmbs_location_senames**: This table holds extra information about each site in the database, each site can have many SEs which are registered in this table.
+* **wmbs_pnns**: This table holds PNN names and its ids(internally in wmbs)
+
+* **wmbs_location_pnns**: This table holds extra information about each site in the database, each site can have many PNNs which are registered in this table.
 
 * **wmbs_file_location**: This tables contains the information about the location of the files, each row contains associations between files and sites. A site can have many files and a file can be at many sites.
 
@@ -89,7 +91,7 @@ The queries for the following tables are mostly defined in the [WMBS package](ht
 
 * **wmbs_sub_files_available**: A file is considered available in a subscription when there is no job that belongs to the given subscription which has it as input, available files are examined by the job splitters to create new jobs. This table contains the association between available files and their subscriptions.
 
-* **wmbs_sub_files_acquired**: A file is considered acquired in a subscription when there is at least on job in the subscription that is using it as input, no more jobs will be created in the subscription for an acquired file. This table contains the association between acquired files and their subscriptions.
+* **wmbs_sub_files_acquired**: A file is considered acquired in a subscription when there is at least one job in the subscription that is using it as input, no more jobs will be created in the subscription for an acquired file. This table contains the association between acquired files and their subscriptions.
 
 * **wmbs_sub_files_failed**: A file is considered failed when the job(s) that used it as input in a given subscription completed without successful outcome. This table contains the association between failed files and their subscriptions.
 
